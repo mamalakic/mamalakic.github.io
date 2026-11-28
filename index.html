@@ -1,155 +1,138 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <title>mamalakic - Software Engineer & Creative Developer</title>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Personal portfolio of mamalakic - Computer Engineering student" />
-    <meta name="keywords" content="software engineer, computer engineering, web design, opencv, multimedia" />
-    <meta name="author" content="mamalakic" />
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" />
-    
-    <link rel="stylesheet" type="text/css" href="styles.css" />
-    
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Portfolio of mamalakic, an MEng graduate in Computer Engineering and Informatics at the University of Patras.">
+    <meta name="author" content="mamalakic">
+    <meta name="theme-color" content="#F8F6F1">
+    <title>mamalakic — computer engineer &amp; creative developer</title>
+    <link rel="icon" href="sprites_imgs/83705904.jfif" type="image/jpeg">
+    <link rel="preload" href="fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
   </head>
-
   <body>
-    <nav class="navbar navbar-default">
-      <div class="container-fluid">
-        <div class="navbar-header">
-          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse">
-            <span class="sr-only">Toggle navigation</span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-          </button>
-          <a class="navbar-brand" href="index.html">
-            <img src="sprites_imgs/83705904.jfif" alt="mamalakic logo" class="headerLogo" />
-            <span>mamalakic</span>
-          </a>
-        </div>
-        
-        <div class="collapse navbar-collapse" id="navbar-collapse">
-          <ul class="nav navbar-nav navbar-right">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <canvas class="ink-field" data-ink aria-hidden="true"></canvas>
+    <div class="paper-light" data-light aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-name" href="index.html">
+          <img src="sprites_imgs/83705904.jfif" alt="" width="30" height="30">
+          <span>mamalakic</span>
+        </a>
+        <nav aria-label="Main navigation">
+          <ul class="navigation">
             <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
           </ul>
-        </div>
+        </nav>
       </div>
-    </nav>
+    </header>
 
-    <main class="container-fluid">
-      <div class="row">
-        <div class="col-sm-7">
-          <section id="about" class="boxcolor">
-            <h2>About Me</h2>
-            <p>
-              MEng graduate in Computer Engineering and Informatics at the 
-              <a href="https://www.ceid.upatras.gr/en" target="_blank" rel="noopener">
-                University of Patras
-                <img src="sprites_imgs/ceid.png" alt="CEID" class="embedded" />
-              </a>,
-              Greece, with a grade of 8.
-              <br>
-              My thesis was about sample-free synthetic population generation for the region of Achaea, Greece.
+    <main id="main" class="portfolio">
+      <section class="introduction" id="about" aria-labelledby="name">
+        <div class="introduction__copy">
+          <div class="introduction__name">
+            <h1 id="name" data-settle>
+              <span class="sr-only">mamalakic</span>
+              <span class="introduction__letters" aria-hidden="true">mamalakic</span>
+            </h1>
+            <p>MEng graduate<br>Computer Engineering and Informatics</p>
+          </div>
+          <div class="introduction__details">
+            <p class="introduction__university">
+              <a href="https://www.ceid.upatras.gr/en" target="_blank" rel="noopener noreferrer">University of Patras</a>
+              <span>Greece · Grade 8</span>
             </p>
-          </section>
+            <p>My thesis explored sample-free synthetic population generation for the region of Achaea, Greece.</p>
+          </div>
         </div>
+      </section>
 
-        <div class="col-sm-5">
-          <section id="skills" class="boxcolor">
-            <h2>Technical Skills</h2>
-            <div class="skills-grid">
-              <div class="skill-category">
-                <h4>Programming experience</h4>
-                <ul>
-                  <li>Low-level programming (C, C++, Java)</li>
-                  <li>Data science (Pandas, Numpy)</li>
-                  <li>Assembly</li>
-                  <li>Webdev (Nodejs, Nextjs)</li>
-                </ul>
-              </div>
-              
-              <div class="skill-category">
-                <h4>Creative & Multimedia</h4>
-                <ul>
-                  <li>Sound Design</li>
-                  <li>Video & Photo Editing</li>
-                </ul>
-              </div>
+      <section class="work" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <h2 id="projects-title">Projects</h2>
+        </div>
+        <div class="projects-grid">
+          <article class="project project--finance">
+            <a class="project__image" href="https://github.com/mamalakic/FinProjections" target="_blank" rel="noopener noreferrer" aria-label="View FinProjections on GitHub">
+              <img src="sprites_imgs/finprojections.png" alt="FinProjections budgeting dashboard with income, expenses, and projections" width="1896" height="945" loading="lazy">
+            </a>
+            <div class="project__caption">
+              <h3><a href="https://github.com/mamalakic/FinProjections" target="_blank" rel="noopener noreferrer">FinProjections</a></h3>
+              <p>Personal finance and budgeting web app built with Flask.</p>
             </div>
-          </section>
-        </div>
-      </div>
+          </article>
 
-      <div class="row">
-        <div class="col-sm-12">
-          <section id="projects" class="boxcolor">
-            <h2>Featured Projects</h2>
-            <div class="projects-grid">
-              <a class="project-card" href="https://github.com/mamalakic/opencv_filters" target="_blank" rel="noopener">
-                <div class="project-media">
-                  <img src="sprites_imgs/obama.png" alt="OpenCV face filters demo" />
-                  <div class="project-overlay">
-                    <div>
-                      <h3>Live Filters</h3>
-                      <p>OpenCV face recognition and Snapchat-style filters on photos and video.</p>
-                    </div>
-                  </div>
-                </div>
-              </a>
-
-              <a class="project-card" href="https://github.com/mamalakic/FinProjections" target="_blank" rel="noopener">
-                <div class="project-media">
-                  <img src="sprites_imgs/finprojections.png" alt="FinProjections budgeting dashboard" loading="lazy" />
-                  <div class="project-overlay">
-                    <div>
-                      <h3>FinProjections</h3>
-                      <p>Personal finance and budgeting web app built with Flask.</p>
-                    </div>
-                  </div>
-                </div>
-              </a>
-
-              <a class="project-card" href="https://github.com/mamalakic/Tuya-Socket-Statistics" target="_blank" rel="noopener">
-                <div class="project-media">
-                  <img src="sprites_imgs/tuya-socket.png" alt="Tuya smart socket energy dashboard" loading="lazy" />
-                  <div class="project-overlay">
-                    <div>
-                      <h3>Socket Statistics</h3>
-                      <p>Smart-socket power analysis and statistics with a Flask front end.</p>
-                    </div>
-                  </div>
-                </div>
-              </a>
-
-              <a class="project-card" href="https://github.com/mamalakic/grcpc_2023" target="_blank" rel="noopener">
-                <div class="project-media is-logo">
-                  <img src="sprites_imgs/GRCPC.png" alt="GRCPC 2023 logo" loading="lazy" />
-                  <div class="project-overlay">
-                    <div>
-                      <h3>GRCPC 2023</h3>
-                      <p>Accepted C++ solutions from the Greek Collegiate Programming Contest.</p>
-                    </div>
-                  </div>
-                </div>
-              </a>
+          <article class="project project--socket">
+            <a class="project__image" href="https://github.com/mamalakic/Tuya-Socket-Statistics" target="_blank" rel="noopener noreferrer" aria-label="View Tuya Socket Statistics on GitHub">
+              <img src="sprites_imgs/tuya-socket.png" alt="Power-monitor dashboard with live socket measurements and cost estimates" width="1070" height="940" loading="lazy">
+            </a>
+            <div class="project__caption">
+              <h3><a href="https://github.com/mamalakic/Tuya-Socket-Statistics" target="_blank" rel="noopener noreferrer">Socket Statistics</a></h3>
+              <p>Smart-socket power analysis and statistics with a Flask front end.</p>
             </div>
-          </section>
+          </article>
+
+          <article class="project project--grcpc project--row">
+            <div class="project__caption">
+              <h3><a href="https://github.com/mamalakic/grcpc_2023" target="_blank" rel="noopener noreferrer">GRCPC 2023</a></h3>
+              <p>Accepted C++ solutions from the Greek Collegiate Programming Contest.</p>
+            </div>
+            <a class="project__image project__image--logo" href="https://github.com/mamalakic/grcpc_2023" target="_blank" rel="noopener noreferrer" aria-label="View GRCPC 2023 solutions on GitHub">
+              <img src="sprites_imgs/GRCPC.png" alt="GRCPC logo" width="791" height="317" loading="lazy">
+            </a>
+          </article>
+
+          <article class="project project--opencv project--row">
+            <div class="project__caption">
+              <h3><a href="https://github.com/mamalakic/opencv_filters" target="_blank" rel="noopener noreferrer">Live Filters</a></h3>
+              <p>OpenCV face recognition and Snapchat-style filters for photos and video.</p>
+            </div>
+            <a class="project__image" href="https://github.com/mamalakic/opencv_filters" target="_blank" rel="noopener noreferrer" aria-label="View Live Filters on GitHub">
+              <img src="sprites_imgs/obama.png" alt="Three stages of OpenCV face detection and filter effects" width="1570" height="646" loading="lazy">
+            </a>
+          </article>
         </div>
-      </div>
+      </section>
+
+      <section class="skills" id="skills" aria-labelledby="skills-title">
+        <div class="section-heading">
+          <h2 id="skills-title">Skills</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>Programming</h3>
+            <ul>
+              <li>C, C++, Java</li>
+              <li>Pandas, NumPy</li>
+              <li>Assembly</li>
+              <li>Node.js, Next.js</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Creative &amp; multimedia</h3>
+            <ul>
+              <li>Sound design</li>
+              <li>Video editing</li>
+              <li>Photo editing</li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
-      <span>mamalakic</span>
+      <div class="site-footer__inner">
+        <span>mamalakic</span>
+        <button class="motion-toggle" type="button" data-motion-toggle hidden>Pause motion</button>
+        <a href="https://github.com/mamalakic" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
     </footer>
+    <script src="combinations.js"></script>
+    <script src="main.js"></script>
   </body>
 </html>
