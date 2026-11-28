@@ -131,14 +131,49 @@
     const inkColor = getComputedStyle(root).getPropertyValue("--strong").trim();
     let width = 0;
     let height = 0;
-    let particles = [];
+    let washes = [];
     let raf = 0;
     let time = 0;
 
-    const respawn = (particle = {}) => {
-      particle.x = particle.px = Math.random() * width;
-      particle.y = particle.py = Math.random() * height;
-      return particle;
+    // One pigment sprite, reused for every wash. Three offset lobes of --strong
+    // overlap into an irregular bloom, so a scaled, rotated copy still reads as
+    // ink pooling on paper rather than a perfect soft circle.
+    const SPRITE = 160;
+    const sprite = document.createElement("canvas");
+    sprite.width = SPRITE;
+    sprite.height = SPRITE;
+    const spriteContext = sprite.getContext("2d");
+    const rgb = (() => {
+      const hex = inkColor.replace("#", "");
+      const full = hex.length === 3 ? [...hex].map((c) => c + c).join("") : hex;
+      const channels = [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16));
+      return channels.every(Number.isFinite) ? channels : [141, 149, 168];
+    })();
+    const [red, green, blue] = rgb;
+
+    const lobe = (cx, cy, radius, alpha) => {
+      const gradient = spriteContext.createRadialGradient(cx, cy, 0, cx, cy, radius);
+      gradient.addColorStop(0, `rgba(${red}, ${green}, ${blue}, ${alpha})`);
+      gradient.addColorStop(0.6, `rgba(${red}, ${green}, ${blue}, ${alpha * 0.72})`);
+      gradient.addColorStop(0.86, `rgba(${red}, ${green}, ${blue}, ${alpha * 0.28})`);
+      gradient.addColorStop(1, `rgba(${red}, ${green}, ${blue}, 0)`);
+      spriteContext.fillStyle = gradient;
+      spriteContext.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+    };
+
+    lobe(80, 84, 74, 0.62);
+    lobe(58, 62, 40, 0.7);
+    lobe(104, 100, 30, 0.5);
+
+    const respawn = (wash = {}) => {
+      wash.x = Math.random() * width;
+      wash.y = Math.random() * height;
+      wash.radius = 55 + Math.random() * 75;
+      wash.alpha = 0.11 + Math.random() * 0.05;
+      wash.speed = 0.3 + Math.random() * 0.5;
+      wash.angle = (Math.random() - 0.5) * 0.9;
+      wash.phase = Math.random() * Math.PI * 2;
+      return wash;
     };
 
     const resize = () => {
@@ -148,58 +183,60 @@
       canvas.width = width * ratio;
       canvas.height = height * ratio;
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      context.lineCap = "round";
-      context.lineWidth = 1;
-      context.strokeStyle = inkColor;
-      particles = Array.from({ length: Math.min(360, Math.round((width * height) / 5000)) }, () => respawn());
+      const count = Math.max(12, Math.min(34, Math.round((width * height) / 34000)));
+      washes = Array.from({ length: count }, () => respawn());
     };
 
     const draw = () => {
-      context.globalCompositeOperation = "destination-out";
-      context.fillStyle = "rgba(0, 0, 0, 0.06)";
-      context.fillRect(0, 0, width, height);
-      context.globalCompositeOperation = "source-over";
-      context.globalAlpha = 0.4;
-      context.beginPath();
+      context.clearRect(0, 0, width, height);
 
-      for (const p of particles) {
-        const angle = Math.sin(p.x * 0.0021 + time) * 1.6
-          + Math.cos(p.y * 0.0026 - time * 0.7) * 1.4
-          + Math.sin((p.x + p.y) * 0.0009 + time * 0.4) * 2;
-        let vx = Math.cos(angle) * 0.55;
-        let vy = Math.sin(angle) * 0.55;
+      for (const wash of washes) {
+        const breath = 1 + 0.09 * Math.sin(time * 1.6 + wash.phase);
+        const radius = wash.radius * breath;
+        context.save();
+        context.translate(wash.x, wash.y);
+        context.rotate(wash.angle);
+        context.scale(1, 0.78 + 0.12 * Math.sin(time * 1.1 + wash.phase * 2));
+        context.globalAlpha = wash.alpha * (0.82 + 0.18 * Math.sin(time * 1.3 + wash.phase * 1.7));
+        context.drawImage(sprite, -radius, -radius, radius * 2, radius * 2);
+        context.restore();
+      }
+
+      context.globalAlpha = 1;
+    };
+
+    const advance = () => {
+      time += 0.004;
+
+      for (const wash of washes) {
+        const angle = Math.sin(wash.x * 0.0016 + time) * 1.4
+          + Math.cos(wash.y * 0.0019 - time * 0.6) * 1.2
+          + Math.sin((wash.x + wash.y) * 0.0007 + time * 0.35) * 1.8;
+        let vx = Math.cos(angle) * wash.speed;
+        let vy = Math.sin(angle) * wash.speed;
 
         if (pointer) {
-          const dx = p.x - pointer.x;
-          const dy = p.y - pointer.y;
+          const dx = wash.x - pointer.x;
+          const dy = wash.y - pointer.y;
           const distance = Math.hypot(dx, dy) || 1;
-          if (distance < 130) {
-            const force = (1 - distance / 130) * 1.4;
+          if (distance < 260) {
+            const force = (1 - distance / 260) * 1.6;
             vx += (dx / distance) * force;
             vy += (dy / distance) * force;
           }
         }
 
-        p.px = p.x;
-        p.py = p.y;
-        p.x += vx;
-        p.y += vy;
+        wash.x += vx;
+        wash.y += vy;
+        wash.angle += 0.0006;
 
-        if (p.x < 0 || p.x > width || p.y < 0 || p.y > height) {
-          respawn(p);
-          continue;
-        }
-
-        context.moveTo(p.px, p.py);
-        context.lineTo(p.x, p.y);
+        const margin = wash.radius * 1.5;
+        if (wash.x < -margin) wash.x = width + margin;
+        else if (wash.x > width + margin) wash.x = -margin;
+        if (wash.y < -margin) wash.y = height + margin;
+        else if (wash.y > height + margin) wash.y = -margin;
       }
 
-      context.stroke();
-      context.globalAlpha = 1;
-    };
-
-    const advance = () => {
-      time += 0.003;
       draw();
     };
 

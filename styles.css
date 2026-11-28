@@ -19,7 +19,7 @@
   --paper: #D9E5E6;
   --raised: #D1DDE0;
   --ink: #40456A;
-  --muted: #575D7D;
+  --muted: #4B5274;
   --line: #BDC8D0;
   --strong: #8D95A8;
   --accent: #773817;
@@ -44,10 +44,12 @@ html {
   background: var(--paper);
 }
 
+/* The paper colour lives on html only. If body painted it too, the body
+   background would cover the ink field, which is fixed at z-index -1. */
 body {
   min-width: 20rem;
   margin: 0;
-  background: var(--paper);
+  background: transparent;
   color: var(--ink);
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
