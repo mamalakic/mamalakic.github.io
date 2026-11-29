@@ -47,6 +47,10 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--u) * 6);
   background: var(--paper);
+  /* Background artwork bleeds past the text column; the window ends it, not the
+     container, and the page still never scrolls sideways. */
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* The paper colour lives on html only. If body painted it too, the body
@@ -204,7 +208,6 @@ a:focus-visible {
 .introduction {
   position: relative;
   z-index: 1;
-  overflow: clip;
   padding-block: calc(var(--u) * 15) calc(var(--u) * 12);
 }
 
@@ -273,13 +276,13 @@ a:focus-visible {
 /* City */
 .introduction__plate {
   position: absolute;
-  top: calc(var(--u) * -74);
+  top: calc(var(--u) * -44);
   right: calc(var(--u) * -26);
   z-index: 0;
   width: min(24rem, 26vw);
   height: auto;
   opacity: 0.25;
-  transform: rotate(0deg);
+  transform: rotate(45deg);
   transform-origin: center;
   mix-blend-mode: multiply;
   pointer-events: none;
@@ -590,49 +593,39 @@ a:focus-visible {
   letter-spacing: -0.025em;
 }
 
+/* Two free-flowing columns: each project starts where the one before it
+   in that column ends, so nothing lines up across rows. The first column
+   is the thinner of the two. */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 6.5fr) minmax(0, 7fr);
   align-items: start;
-  gap: calc(var(--u) * 11) calc(var(--u) * 6);
+  column-gap: calc(var(--u) * 6);
+}
+
+.projects-column {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 11);
+  min-width: 0;
 }
 
 .project {
   min-width: 0;
 }
 
-.project--finance {
-  --ratio: 1.85;
-  grid-column: span 7;
-}
-
-.project--socket {
-  --ratio: 1.14;
-  grid-column: span 5;
-}
-
 .project--grcpc {
-  --ratio: 2.49;
+  /* The mark is shown whole, so its width sets the panel height. */
+  --logo-w: 72%;
 }
 
-.project--opencv {
-  --ratio: 2.43;
-}
-
-.project--row {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  align-items: center;
-  gap: calc(var(--u) * 8);
-  padding-block: calc(var(--u) * 6);
-}
-
+/* Images are never cropped or zoomed: each one takes its own proportions
+   at the column width. The width and height attributes on every image
+   reserve the space before it loads. */
 .project__image {
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: var(--ratio);
   overflow: hidden;
   background: var(--raised);
 }
@@ -640,26 +633,11 @@ a:focus-visible {
 .project__image img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  height: auto;
+  object-fit: contain;
 }
 
-.project__image:hover img {
-  transform: scale(1.025);
-}
-
-.project--row .project__caption {
-  grid-column: 1;
-  grid-row: 1;
-  padding-top: 0;
-}
-
-.project--row .project__image {
-  grid-column: 2;
-  grid-row: 1;
-}
-
+/* A mark sits inside a panel and is sized by --logo-w, never cut. */
 .project__image--logo {
   display: grid;
   place-items: center;
@@ -668,6 +646,8 @@ a:focus-visible {
 }
 
 .project__image--logo img {
+  width: var(--logo-w, 100%);
+  height: auto;
   object-fit: contain;
 }
 
@@ -862,7 +842,6 @@ a:focus-visible {
 
   .introduction__plate {
     top: calc(var(--u) * -20);
-    right: calc(var(--u) * -40);
     width: min(20rem, 60vw);
     opacity: 0.36;
   }
@@ -884,36 +863,11 @@ a:focus-visible {
 
   .projects-grid {
     grid-template-columns: 1fr;
+    row-gap: calc(var(--u) * 8);
+  }
+
+  .projects-column {
     gap: calc(var(--u) * 8);
-  }
-
-  .project--finance,
-  .project--socket {
-    grid-column: 1;
-  }
-
-  .project--row {
-    grid-template-columns: 1fr;
-    gap: calc(var(--u) * 4);
-  }
-
-  .project--row .project__caption,
-  .project--row .project__image {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  .project__image {
-    aspect-ratio: auto;
-  }
-
-  .project__image img {
-    height: auto;
-    object-fit: contain;
-  }
-
-  .project__image--logo img {
-    width: 88%;
   }
 
   .project__caption {
@@ -950,10 +904,6 @@ a:focus-visible {
 
   .project__image::after {
     display: none;
-  }
-
-  .project__image:hover img {
-    transform: none;
   }
 
   .motion-toggle {
