@@ -6,7 +6,7 @@
     <meta name="description" content="Portfolio of mamalakic, an MEng graduate in Computer Engineering and Informatics at the University of Patras.">
     <meta name="author" content="mamalakic">
     <meta name="theme-color" content="#F8F6F1">
-    <title>mamalakic — computer engineer &amp; creative developer</title>
+    <title>mamalakic — computer engineer</title>
     <link rel="icon" href="sprites_imgs/83705904.jfif" type="image/jpeg">
     <link rel="preload" href="fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -36,6 +36,7 @@
 
     <main id="main" class="portfolio">
       <section class="introduction" id="about" aria-labelledby="name">
+        <img class="introduction__plate" src="sprites_imgs/patras_buildings_blue.png" alt="" aria-hidden="true" width="4153" height="7200" decoding="async">
         <div class="introduction__copy">
           <div class="introduction__name">
             <h1 id="name" data-settle>
@@ -51,6 +52,65 @@
             </p>
             <p>My thesis explored sample-free synthetic population generation for the region of Achaea, Greece.</p>
           </div>
+        </div>
+
+        <!-- Copy one .job block to add another role. -->
+        <div class="experience__list">
+          <article class="job">
+            <div class="job__details">
+              <div class="job__heading">
+                <p class="job__title">Founding Engineer</p>
+                <p class="job__meta"><img class="job__meta-mark" src="sprites_imgs/publicflow-mark.png" alt="" width="128" height="112">PublicFlow · Aug 2026 - Present</p>
+              </div>
+              <p class="job__description">Took the public tender MVP to a product businesses use every day. Each morning an ingest pulls notices from Greek and EU sources, sorts them by fit for each user, and the shortlist arrives as an email digest. Built the infrastructure and deploy pipeline it runs on.</p>
+            </div>
+            <div class="job__image">
+              <a class="job__image-link" href="https://publicflow.eu" target="_blank" rel="noopener noreferrer" aria-label="Visit publicflow.eu">
+                <img src="sprites_imgs/pf.png" alt="PublicFlow landing page with the daily tender digest email and its AI match scores" width="1400" height="715" loading="lazy">
+              </a>
+            </div>
+          </article>
+
+          <article class="job">
+            <div class="job__details">
+              <div class="job__heading">
+                <p class="job__title">Full Stack Engineer</p>
+                <p class="job__meta"><img class="job__meta-mark" src="sprites_imgs/vertcode-mark.png" alt="" width="32" height="32">VertCode Development · Oct 2025 - Aug 2026</p>
+              </div>
+              <p class="job__description"><strong class="product product--hodos">
+                <svg class="product__mark" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
+                  <path d="M14 14 Q 22 22 32 28" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+                  <path d="M50 14 Q 42 22 32 28" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+                  <path d="M14 36 Q 22 32 32 28" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+                  <path d="M32 28 L32 52" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+                  <circle cx="32" cy="52" r="6.5" fill="#1547F0" />
+                </svg><span class="product__stem">Hodos</span><span class="product__tail">Ops</span>
+              </strong> is a dispatch app for companies that send technicians to homes. Dispatchers reschedule a day by telling the chat bot what changed, and the engine rebuilds the routes. Technicians on the road use a React Native app, Redis keeps dispatcher and worker in step, and the routes are drawn on a tiled map.</p>
+              <p class="job__description"><strong class="product product--catalogue">
+                <img class="product__mark" src="sprites_imgs/rc-mark.svg" alt="" width="17" height="17"><span class="product__stem">Restaurant</span> <span class="product__tail">Catalogue</span>
+              </strong> gives restaurants a QR menu in several languages on their own domain, built from a paper menu upload, a chat with an assistant, or menu photos taken on a phone during onboarding. The menu builder, stock management and customer ordering run on Next.js.</p>
+            </div>
+            <div class="job__image">
+              <a class="job__image-link" href="https://restaurant-catalogue.com" target="_blank" rel="noopener noreferrer" aria-label="Visit restaurant-catalogue.com">
+                <img src="sprites_imgs/rc.png" alt="Restaurant Catalogue landing page showing a menu scanned from paper and published on a phone in several languages" width="1295" height="752" loading="lazy">
+              </a>
+            </div>
+          </article>
+
+          <article class="job">
+            <div class="job__details">
+              <div class="job__heading">
+                <p class="job__title">Full Stack Engineer</p>
+                <p class="job__meta"><img class="job__meta-mark" src="sprites_imgs/studyfetch-avatar.svg" alt="" width="743" height="743">StudyFetch · Oct 2025 - May 2026</p>
+              </div>
+              <p class="job__description">At a remote education startup, I shipped new features and fixed bugs across the main site, the video generation site and the mobile app, all in Next.js and React Native. I picked up each new requirement quickly and kept the dev and QA teams in sync.</p>
+            </div>
+            <div class="job__image">
+              <a class="job__image-link" href="https://studyfetch.com" target="_blank" rel="noopener noreferrer" aria-label="Visit studyfetch.com">
+                <img src="sprites_imgs/sf.png" alt="Study app landing page with student photographs around the headline “Learning that adapts to you”" width="1465" height="778" loading="lazy">
+              </a>
+            </div>
+          </article>
         </div>
       </section>
 

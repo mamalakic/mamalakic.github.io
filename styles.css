@@ -25,6 +25,11 @@
   --accent: #773817;
   --accent-ink: #5C2A12;
   --focus: #40456A;
+  /* Product brand colours */
+  --hodos-ink: #12141A;
+  --hodos-blue: #1547F0;
+  --catalogue-accent: #9E3A1C;
+  --catalogue-ink: #1E1A17;
   --display: "Instrument Serif", Georgia, serif;
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --u: 0.25rem;
@@ -199,8 +204,21 @@ a:focus-visible {
 .introduction {
   position: relative;
   z-index: 1;
+  overflow: clip;
   padding-block: calc(var(--u) * 15) calc(var(--u) * 12);
-  border-bottom: 1px solid var(--line);
+}
+
+/* Section hairlines */
+.introduction::after,
+.work::after,
+.skills::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: clamp(9rem, 32%, 26rem);
+  height: 1px;
+  background: var(--line);
 }
 
 .introduction__copy {
@@ -238,12 +256,39 @@ a:focus-visible {
   transition: --tint 900ms ease-in-out;
 }
 
+@media (pointer: coarse) {
+  .introduction__letters > span {
+    --glow: 70%;
+  }
+}
+
 .introduction__name > p {
   margin: calc(var(--u) * 5) 0 0;
   color: var(--muted);
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.55;
+}
+
+/* City */
+.introduction__plate {
+  position: absolute;
+  top: calc(var(--u) * -74);
+  right: calc(var(--u) * -26);
+  z-index: 0;
+  width: min(24rem, 26vw);
+  height: auto;
+  opacity: 0.25;
+  transform: rotate(0deg);
+  transform-origin: center;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.introduction__copy,
+.experience__list {
+  position: relative;
+  z-index: 1;
 }
 
 .introduction__details {
@@ -253,7 +298,7 @@ a:focus-visible {
 
 .introduction__details p {
   margin: 0;
-  color: var(--muted);
+  color: var(--ink);
   font-size: 0.9375rem;
   line-height: 1.7;
   text-wrap: pretty;
@@ -277,6 +322,207 @@ a:focus-visible {
 .introduction__university span {
   color: var(--muted);
   font-size: 0.8125rem;
+}
+
+/* The jobs reuse the university block's title / meta / description unit.
+   Rows are hand-placed rather than ruled: each image takes its own width and
+   the gaps between rows vary, so the group reads as a composition instead of
+   a table. Copy a .job block in the markup to add another role. The meta line
+   can carry the company's mark, and the screenshot links to the product. */
+.experience__list {
+  display: grid;
+  margin-top: calc(var(--u) * 20);
+}
+
+.job {
+  --image: 27rem;
+  --ratio: 1.5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(var(--image), 44vw);
+  align-items: start;
+  gap: calc(var(--u) * 4) calc(var(--u) * 7);
+}
+
+/* --ratio follows the natural size of each screenshot
+   object-fit: cover never crops a product shot down to a different shape. */
+.job:nth-child(1) {
+  --image: 26rem;
+  --ratio: 1.96;
+}
+
+.job:nth-child(2) {
+  --image: 19rem;
+  --ratio: 1.72;
+  margin-top: calc(var(--u) * 7);
+}
+
+.job:nth-child(3) {
+  --image: 23rem;
+  --ratio: 1.88;
+  margin-top: calc(var(--u) * 11);
+}
+
+.job__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(var(--u) * 1) calc(var(--u) * 3);
+  margin: 0;
+}
+
+.job__title {
+  margin: 0;
+  color: var(--ink);
+  font: 600 1rem/1.4 var(--sans);
+}
+
+.job__meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.job__meta-mark {
+  display: inline-block;
+  width: auto;
+  height: 1.15em;
+  margin-right: 0.4em;
+  object-fit: contain;
+  vertical-align: -0.2em;
+}
+
+.job__description {
+  max-width: 35rem;
+  margin: calc(var(--u) * 2) 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+/* Multiple paragraphs */
+.job__description + .job__description {
+  margin-top: calc(var(--u) * 4);
+}
+
+.job__description strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.product__mark {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 0.4em;
+  overflow: visible;
+  vertical-align: -0.16em;
+}
+
+.product--hodos .product__mark {
+  width: 1.35em;
+  height: 1.35em;
+}
+
+.product--hodos .product__mark,
+.product--hodos .product__stem {
+  color: var(--hodos-ink);
+}
+
+.product--hodos .product__tail {
+  color: var(--hodos-blue);
+}
+
+.product--catalogue .product__stem {
+  color: var(--catalogue-accent);
+}
+
+.product--catalogue .product__tail {
+  color: var(--catalogue-ink);
+}
+
+/* Screenshots fade and on-hover veil */
+.job__image {
+  position: relative;
+  aspect-ratio: var(--ratio);
+}
+
+/* The artwork carries the mask rather than .job__image, so the focus ring on
+   the link's box can still be drawn past the feathered edge. */
+.job__image-link {
+  --feather: 1.75rem;
+  --fade-ramp:
+    transparent 0,
+    rgb(0 0 0 / 4.3%) calc(var(--feather) * 0.125),
+    rgb(0 0 0 / 15.6%) calc(var(--feather) * 0.25),
+    rgb(0 0 0 / 31.6%) calc(var(--feather) * 0.375),
+    rgb(0 0 0 / 50%) calc(var(--feather) * 0.5),
+    rgb(0 0 0 / 68.4%) calc(var(--feather) * 0.625),
+    rgb(0 0 0 / 84.4%) calc(var(--feather) * 0.75),
+    rgb(0 0 0 / 95.7%) calc(var(--feather) * 0.875),
+    #000 var(--feather),
+    #000 calc(100% - var(--feather)),
+    rgb(0 0 0 / 95.7%) calc(100% - var(--feather) * 0.875),
+    rgb(0 0 0 / 84.4%) calc(100% - var(--feather) * 0.75),
+    rgb(0 0 0 / 68.4%) calc(100% - var(--feather) * 0.625),
+    rgb(0 0 0 / 50%) calc(100% - var(--feather) * 0.5),
+    rgb(0 0 0 / 31.6%) calc(100% - var(--feather) * 0.375),
+    rgb(0 0 0 / 15.6%) calc(100% - var(--feather) * 0.25),
+    rgb(0 0 0 / 4.3%) calc(100% - var(--feather) * 0.125),
+    transparent 100%;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image:
+    linear-gradient(to right, var(--fade-ramp)),
+    linear-gradient(to bottom, var(--fade-ramp));
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, var(--fade-ramp)),
+    linear-gradient(to bottom, var(--fade-ramp));
+  mask-composite: intersect;
+}
+
+/* Touch hover handle */
+.job__image-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--paper) 40%, transparent);
+  opacity: 0.32;
+}
+
+.job__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.9) contrast(0.95);
+}
+
+/* The mask belongs to the link, so the ring has to be drawn by the box around
+   it or the feathered edge would erase it. */
+.job__image:has(.job__image-link:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: calc(var(--u) * 1.5);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .job__image-link::after {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .job__image-link::after {
+      transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+
+  .job:hover .job__image-link::after {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -329,7 +575,6 @@ a:focus-visible {
   position: relative;
   z-index: 1;
   padding-block: calc(var(--u) * 12) calc(var(--u) * 15);
-  border-bottom: 1px solid var(--line);
 }
 
 .section-heading {
@@ -381,7 +626,6 @@ a:focus-visible {
   align-items: center;
   gap: calc(var(--u) * 8);
   padding-block: calc(var(--u) * 6);
-  border-block: 1px solid var(--line);
 }
 
 .project__image {
@@ -616,6 +860,23 @@ a:focus-visible {
     justify-self: stretch;
   }
 
+  .introduction__plate {
+    top: calc(var(--u) * -20);
+    right: calc(var(--u) * -40);
+    width: min(20rem, 60vw);
+    opacity: 0.36;
+  }
+
+  .experience__list {
+    row-gap: calc(var(--u) * 8);
+    margin-top: calc(var(--u) * 13);
+  }
+
+  .job {
+    grid-template-columns: 1fr;
+    gap: calc(var(--u) * 3);
+  }
+
   .work,
   .skills {
     padding-block: calc(var(--u) * 8) calc(var(--u) * 10);
@@ -705,5 +966,7 @@ a:focus-visible {
     --muted: #3D4262;
     --strong: #6D7591;
     --line: #9AA6B4;
+    --hodos-blue: #0E31B8;
+    --catalogue-accent: #7F2E14;
   }
 }
