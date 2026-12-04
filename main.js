@@ -6,7 +6,6 @@
   const lettersEl = heading?.querySelector(".introduction__letters");
   const light = document.querySelector("[data-light]");
   const canvas = document.querySelector("[data-ink]");
-  const toggle = document.querySelector("[data-motion-toggle]");
   const glowTargets = document.querySelectorAll(".project__image, .navigation a, .project__caption h3 a, .site-footer__inner a");
   const combos = window.WADA_COMBINATIONS;
 
@@ -24,13 +23,13 @@
   }
 
   const letters = [...(lettersEl?.children ?? [])];
-  const GLOW_RADIUS = 144;
+  const plate = document.querySelector("[data-plate]");
+  const GLOW_RADIUS = parseFloat(getComputedStyle(root).getPropertyValue("--glow-radius")) || 144;
   const GLOW_CORE = GLOW_RADIUS * 0.3;
   const COMBO_MS = 900;
   const glow = new Map();
   let comboStep = 0;
   let comboTimer = 0;
-  let paused = false;
 
   const paintPalette = () => {
     const { colors } = combos[comboStep % combos.length];
@@ -49,7 +48,7 @@
   // The palette runs on its own clock, not on hover. A letter that enters the
   // glow joins the combination already in progress instead of restarting it.
   const startCombos = () => {
-    if (comboTimer || paused || !letters.length) return;
+    if (comboTimer || !letters.length) return;
     comboTimer = setInterval(() => {
       comboStep++;
       paintPalette();
@@ -81,6 +80,28 @@
 
   let pointer = null;
 
+  // The map is turned 45deg and its mask turns with it, so the pointer is
+  // rotated back into the image's own frame. Only the centre is needed: the
+  // rotation keeps the centre still, and a circle stays a circle. A pointer
+  // out of reach parks the glow so the masked layer is not repainted for
+  // nothing.
+  const movePlate = (x, y) => {
+    if (!plate) return;
+    const bounds = plate.getBoundingClientRect();
+    const centreX = bounds.left + bounds.width / 2;
+    const centreY = bounds.top + bounds.height / 2;
+    const reach = GLOW_RADIUS + Math.hypot(bounds.width, bounds.height) / 2;
+    if (x === null || Math.hypot(x - centreX, y - centreY) > reach) {
+      plate.style.setProperty("--plate-x", "-999px");
+      plate.style.setProperty("--plate-y", "-999px");
+      return;
+    }
+    const dx = (x - centreX) * Math.SQRT1_2;
+    const dy = (y - centreY) * Math.SQRT1_2;
+    plate.style.setProperty("--plate-x", `${plate.offsetWidth / 2 + dx + dy}px`);
+    plate.style.setProperty("--plate-y", `${plate.offsetHeight / 2 + dy - dx}px`);
+  };
+
   const moveGlow = (x, y) => {
     for (const target of glowTargets) {
       if (x === null) {
@@ -102,6 +123,7 @@
       root.style.setProperty("--cx", `${x}px`);
       root.style.setProperty("--cy", `${y}px`);
       moveGlow(x, y);
+      movePlate(x, y);
       updateLetters(x, y);
     }, { passive: true });
 
@@ -111,6 +133,7 @@
       light.classList.remove("is-active");
       clearLetters();
       moveGlow(null);
+      movePlate(null);
     });
   }
 
@@ -251,7 +274,7 @@
     };
 
     const start = () => {
-      if (!raf && !paused) raf = requestAnimationFrame(loop);
+      if (!raf) raf = requestAnimationFrame(loop);
     };
 
     const stop = () => {
@@ -264,18 +287,6 @@
     if (reduceMotion.matches) {
       settle();
     } else {
-      toggle.hidden = false;
-      toggle.addEventListener("click", () => {
-        paused = !paused;
-        toggle.textContent = paused ? "Play motion" : "Pause motion";
-        if (paused) {
-          stop();
-          stopCombos();
-        } else {
-          start();
-          startCombos();
-        }
-      });
       document.addEventListener("visibilitychange", () => {
         if (document.hidden) {
           stop();
